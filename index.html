@@ -9,11 +9,11 @@
   <style>
     :root {
       color-scheme: dark;
-      --bg: #080d0a;
-      --panel: rgba(13, 23, 16, .78);
-      --green: #9acb9a;
-      --green-bright: #c8f3c1;
-      --green-dim: #527b59;
+      --bg: #000000;
+      --panel: rgba(8, 14, 9, .88);
+      --green: #8fbd91;
+      --green-bright: #d0f5c8;
+      --green-dim: #456b4c;
       --muted: #718477;
       --gold: #d7c58b;
       --line: rgba(154, 203, 154, .16);
@@ -28,10 +28,7 @@
       display: grid;
       place-items: center;
       padding: max(22px, env(safe-area-inset-top)) 18px max(22px, env(safe-area-inset-bottom));
-      background:
-        radial-gradient(ellipse at 50% 43%, rgba(39, 82, 49, .19), transparent 55%),
-        radial-gradient(ellipse at 50% 100%, rgba(17, 47, 28, .18), transparent 45%),
-        var(--bg);
+      background: #000000;
       color: var(--green);
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
       -webkit-font-smoothing: antialiased;
@@ -76,7 +73,7 @@
       padding: 34px 20px 30px;
       border: 1px solid var(--line);
       border-radius: 18px;
-      background: linear-gradient(160deg, rgba(17, 29, 20, .76), rgba(8, 15, 10, .62));
+      background: rgba(5, 9, 6, .82);
       box-shadow: 0 24px 90px rgba(0, 0, 0, .34), inset 0 1px rgba(255,255,255,.025);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
@@ -91,10 +88,19 @@
     }
     .prompt { color: var(--green-dim); }
     .tree-wrap {
-      min-height: 310px;
+      min-height: 350px;
       display: grid;
       place-items: center;
       margin: 0 auto 8px;
+      perspective: 700px;
+    }
+    .tree {
+      animation: tree-arrive 1.8s cubic-bezier(.2,.8,.2,1) both;
+      transform-origin: 50% 100%;
+    }
+    @keyframes tree-arrive {
+      from { opacity: 0; transform: translateY(14px) scale(.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
     pre {
       margin: 0;
@@ -128,6 +134,24 @@
     .star {
       color: var(--gold);
       animation: star-glow 3.8s ease-in-out infinite;
+    }
+    .light {
+      color: var(--gold);
+      animation: light-pulse 2.8s ease-in-out infinite;
+    }
+    .light:nth-of-type(3n) { animation-delay: .7s; }
+    .light:nth-of-type(4n) { animation-delay: 1.4s; }
+    @keyframes light-pulse {
+      0%, 100% { opacity: .48; text-shadow: none; }
+      50% { opacity: 1; text-shadow: 0 0 9px rgba(245, 220, 150, .85), 0 0 18px rgba(245, 220, 150, .35); }
+    }
+    .garland {
+      color: #658d69;
+      animation: garland-glow 5s ease-in-out infinite;
+    }
+    @keyframes garland-glow {
+      0%, 100% { opacity: .65; }
+      50% { opacity: 1; text-shadow: 0 0 8px rgba(135, 194, 139, .35); }
     }
     @keyframes star-glow {
       0%, 100% { text-shadow: 0 0 5px rgba(215,197,139,.15); opacity: .82; }
@@ -179,7 +203,7 @@
     @media (max-height: 650px) {
       main { padding-top: 22px; padding-bottom: 20px; }
       .topline { margin-bottom: 12px; }
-      .tree-wrap { min-height: 250px; }
+      .tree-wrap { min-height: 290px; }
       .footer { margin-top: 18px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -196,18 +220,25 @@
     <div class="topline"><span class="prompt">guest@winter</span>:~$ ./christmas.sh</div>
 
     <div class="tree-wrap">
-      <pre aria-label="A small decorated ASCII Christmas tree"><span class="tree-line star">             *</span>
-<span class="tree-line">            / \</span>
-<span class="tree-line">           /<span class="ornament"> o </span>\</span>
-<span class="tree-line">          /  *  \</span>
-<span class="tree-line">         /<span class="ornament"> o </span>   <span class="ornament">o </span>\</span>
-<span class="tree-line">        /    *    \</span>
-<span class="tree-line">       / <span class="ornament">o </span>     <span class="ornament">o </span> \</span>
-<span class="tree-line">      /      *      \</span>
-<span class="tree-line">     /<span class="ornament"> o </span>         <span class="ornament">o </span>\</span>
-<span class="tree-line">    /_________________\
-           |||
-           |||</span></pre>
+      <pre class="tree" aria-label="A decorated ASCII Christmas tree"><span class="tree-line star">                 ✦</span>
+<span class="tree-line">                 <span class="light">·</span></span>
+<span class="tree-line">                /\\</span>
+<span class="tree-line">               /<span class="light">o</span> <span class="garland">~</span>\\</span>
+<span class="tree-line">              / <span class="garland">/\\</span>  \\</span>
+<span class="tree-line">             / <span class="light">✧</span>  <span class="light">o</span>  \\</span>
+<span class="tree-line">            /<span class="garland">~ ~ ~ ~ ~</span>\\</span>
+<span class="tree-line">           /  <span class="light">o</span>   <span class="light">✦</span>   \\</span>
+<span class="tree-line">          / <span class="garland">/\\</span>  <span class="garland">/\\</span>  \\</span>
+<span class="tree-line">         /  <span class="light">✧</span>   <span class="light">o</span>   <span class="light">✧</span>  \\</span>
+<span class="tree-line">        /<span class="garland">~ ~ ~ ~ ~ ~ ~</span>\\</span>
+<span class="tree-line">       /   <span class="light">o</span>    <span class="light">✦</span>    <span class="light">o</span>   \\</span>
+<span class="tree-line">      / <span class="garland">/\\</span>   <span class="garland">/\\</span>   <span class="garland">/\\</span> \\</span>
+<span class="tree-line">     /  <span class="light">✧</span>    <span class="light">o</span>    <span class="light">✧</span>    \\</span>
+<span class="tree-line">    /<span class="garland">~ ~ ~ ~ ~ ~ ~ ~ ~</span>\\</span>
+<span class="tree-line">   /_______________________\\</span>
+<span class="tree-line">             <span class="light">|||</span></span>
+<span class="tree-line">             <span class="light">|||</span></span>
+<span class="tree-line">          __/___\\__</span></pre>
     </div>
 
     <h1>Merry Christmas</h1>
